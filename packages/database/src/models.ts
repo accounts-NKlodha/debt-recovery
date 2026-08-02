@@ -169,7 +169,7 @@ export interface IInvoice extends Document {
   totalAmountPaise: number;
   outstandingAmountPaise: number;
   status:
-    "draft" | "pending_review" | "approved" | "disputed" | "cancelled" | "paid";
+    "draft" | "pending_review" | "approved" | "reminder_sent" | "disputed" | "cancelled" | "paid";
   fileHash?: string;
   filePath?: string;
   extractedFields?: {
@@ -212,6 +212,7 @@ const InvoiceSchema = new Schema<IInvoice>(
         "draft",
         "pending_review",
         "approved",
+        "reminder_sent",
         "disputed",
         "cancelled",
         "paid",

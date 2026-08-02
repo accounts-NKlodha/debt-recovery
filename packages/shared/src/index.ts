@@ -5,8 +5,7 @@ import { z } from "zod";
 export const IndianMobileRegex = /^\+91[ ]?[6-9]\d{4}[ ]?\d{5}$/;
 
 // GSTIN format validation: 15 alphanumeric characters
-export const GstinRegex =
-  /^\d{2}[A-Z]{5}\d{4}[A-Z]{1}[A-Z\d]{1}[Z]{1}[A-Z\d]{1}$/;
+export const GstinRegex = /^\d{2}[A-Z]{5}\d{4}[A-Z]{1}[A-Z\d]{1}[Z]{1}[A-Z\d]{1}$/;
 
 // Udyam Registration Number format validation
 // Format: UDYAM-XX-00-0000000 (e.g., UDYAM-MH-12-0012345)
@@ -23,6 +22,7 @@ export const InvoiceStatusEnum = z.enum([
   "draft",
   "pending_review",
   "approved",
+  "reminder_sent",
   "disputed",
   "cancelled",
   "paid",
@@ -58,12 +58,7 @@ export type RecoveryCaseStatus = z.infer<typeof RecoveryCaseStatusEnum>;
 export const CommunicationTypeEnum = z.enum(["whatsapp", "email"]);
 export type CommunicationType = z.infer<typeof CommunicationTypeEnum>;
 
-export const CommunicationStatusEnum = z.enum([
-  "queued",
-  "sent",
-  "delivered",
-  "failed",
-]);
+export const CommunicationStatusEnum = z.enum(["queued", "sent", "delivered", "failed"]);
 export type CommunicationStatus = z.infer<typeof CommunicationStatusEnum>;
 
 export const ScheduledJobStatusEnum = z.enum([
@@ -81,8 +76,7 @@ export const ClientSchema = z.object({
   firmName: z.string().min(2, "Firm name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   mobile: z.string().refine((val: string) => IndianMobileRegex.test(val), {
-    message:
-      "Invalid Indian mobile number. Must start with +91 and contain 10 digits",
+    message: "Invalid Indian mobile number. Must start with +91 and contain 10 digits",
   }),
   gstin: z.string().refine((val: string) => GstinRegex.test(val), {
     message: "Invalid GSTIN. Must match standard Indian 15-character format",
@@ -91,24 +85,18 @@ export const ClientSchema = z.object({
     message: "Invalid Udyam Registration Number. Expected UDYAM-XX-00-0000000",
   }),
   address: z.string().min(5, "Address must be at least 5 characters"),
-  assignedManager: z
-    .string()
-    .min(2, "Manager name must be at least 2 characters"),
+  assignedManager: z.string().min(2, "Manager name must be at least 2 characters"),
   status: ClientStatusEnum.default("onboarding"),
 });
 
 export const DebtorSchema = z.object({
   name: z.string().min(2, "Debtor name must be at least 2 characters"),
-  gstin: z
-    .string()
-    .refine((val: string) => !val || GstinRegex.test(val), {
-      message: "Invalid GSTIN format",
-    })
-    .optional(),
+  gstin: z.string().refine((val: string) => !val || GstinRegex.test(val), {
+    message: "Invalid GSTIN format",
+  }).optional(),
   email: z.string().email("Invalid email address"),
   mobile: z.string().refine((val: string) => IndianMobileRegex.test(val), {
-    message:
-      "Invalid Indian mobile number. Must start with +91 and contain 10 digits",
+    message: "Invalid Indian mobile number. Must start with +91 and contain 10 digits",
   }),
   address: z.string().min(5, "Address must be at least 5 characters"),
   status: DebtorStatusEnum.default("active"),

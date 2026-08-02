@@ -450,8 +450,6 @@ async function runSeed() {
 
   console.log("Seeded application settings.");
   console.log("Database seeded successfully.");
-
-  await mongoose.disconnect();
 }
 
 if (
@@ -460,10 +458,14 @@ if (
     process.argv[1].endsWith("seed.ts") ||
     process.env.RUN_SEED === "true")
 ) {
-  runSeed().catch((err) => {
-    console.error("Failed to seed database:", err);
-    process.exit(1);
-  });
+  runSeed()
+    .then(async () => {
+      await mongoose.disconnect();
+    })
+    .catch((err) => {
+      console.error("Failed to seed database:", err);
+      process.exit(1);
+    });
 }
 
 export { runSeed };
