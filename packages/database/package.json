@@ -1,0 +1,19 @@
+{
+  "name": "@ca-debt/database",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "seed": "node dist/seed.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.2.1",
+    "@ca-debt/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.24"
+  }
+}
