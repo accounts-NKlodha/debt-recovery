@@ -12,6 +12,12 @@
     "lint": "eslint \"**/*.{ts,tsx}\" --quiet",
     "format": "prettier --write \"**/*.{ts,tsx,json,md}\""
   },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "electron"
+    ]
+  },
   "devDependencies": {
     "typescript": "^5.3.3",
     "vitest": "^1.3.1",
